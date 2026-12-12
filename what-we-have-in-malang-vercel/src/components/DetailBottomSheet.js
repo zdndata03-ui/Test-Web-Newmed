@@ -130,6 +130,74 @@ function initDetailBottomSheet({ container, store }) {
       return;
     }
 
+    // Dedicated view for Stay accommodations with real photo gallery & Google Maps link
+    if (item.category === 'stay' && !item.isProvisional) {
+      const galleryHtml =
+        Array.isArray(item.supportingImages) && item.supportingImages.length
+          ? `<div class="sheet-section-card">
+               <h3 class="sheet-section-title">Galeri Foto</h3>
+               <div class="sheet-gallery">
+                 ${item.supportingImages
+                   .map(
+                     (img, idx) =>
+                       `<img class="sheet-gallery-img" src="${escapeHtml(img)}" alt="${escapeHtml(item.name)} foto ${idx + 1}" loading="lazy" />`
+                   )
+                   .join('')}
+               </div>
+             </div>`
+          : '';
+
+      contentEl.innerHTML = `
+        <div class="sheet-hero">
+          <img class="sheet-hero-img" src="${escapeHtml(heroImg)}" alt="${escapeHtml(item.name)}" />
+          <div class="sheet-hero-overlay">
+            <span class="sheet-hero-cat">${escapeHtml(item.theme || cat.name)}</span>
+            <h2 class="sheet-hero-title" id="sheet-hero-title">${escapeHtml(item.name)}</h2>
+          </div>
+        </div>
+
+        <div class="sheet-body">
+          <div class="sheet-section-card is-highlight">
+            <h3 class="sheet-section-title">Informasi Penginapan</h3>
+            <p class="sheet-lead-desc">${escapeHtml(description)}</p>
+          </div>
+
+          ${galleryHtml}
+
+          <div class="sheet-section-card">
+            <h3 class="sheet-section-title">Alamat</h3>
+            <p class="sheet-section-body">${escapeHtml(item.address || item.district || 'Kota Malang')}</p>
+          </div>
+
+          <div class="sheet-meta-list">
+            <div class="sheet-meta-item">
+              <span class="sheet-meta-label">Kategori</span>
+              <span class="sheet-meta-val">${escapeHtml(cat.name)}</span>
+            </div>
+            <div class="sheet-meta-item">
+              <span class="sheet-meta-label">Koordinat</span>
+              <span class="sheet-meta-val">${escapeHtml(coordsRaw || 'Pending')}</span>
+            </div>
+          </div>
+
+          ${
+            googleMapsHref
+              ? `<a
+                   class="sheet-external-btn"
+                   href="${escapeHtml(googleMapsHref)}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                 >
+                   <span>Buka Lokasi di Google Maps</span>
+                   <span aria-hidden="true">&#8599;</span>
+                 </a>`
+              : ''
+          }
+        </div>
+      `;
+      return;
+    }
+
     // Dedicated standardized view for Tourism destinations
     if (item.category === 'tourism') {
       const historyBlock = item.historicalValue

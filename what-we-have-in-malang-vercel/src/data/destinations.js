@@ -284,6 +284,110 @@ window.MalangApp.PROVISIONAL_DESTINATIONS = [
   },
 
   /* ========================================================================
+     Stay / Accommodation (User-Provided Photo Assets)
+     ======================================================================== */
+  {
+    id: 'S001',
+    name: 'Bobopod Alun-Alun Malang',
+    category: 'stay',
+    theme: 'Stay / Accommodation',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9838, 112.6288],
+    image: './assets/images/stay/bobopod-alun-alun-1.jpg',
+    description:
+      'Akomodasi kapsul modern (pod hotel) berlokasi strategis tepat di kawasan Alun-Alun Merdeka Kota Malang, memudahkan akses jalan kaki ke Kayutangan Heritage dan pusat kota.',
+    supportingImages: [
+      './assets/images/stay/bobopod-alun-alun-1.jpg',
+      './assets/images/stay/bobopod-alun-alun-2.jpg'
+    ],
+    address: 'Jl. Merdeka Selatan No. 5, Kel. Kauman, Kec. Klojen, Kota Malang.',
+    district: 'Kauman, Klojen',
+    hours: '24 Jam (Check-in / Operasional)',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bobopod+Alun-Alun+Malang'
+  },
+  {
+    id: 'S002',
+    name: 'Hotel Pelangi Malang',
+    category: 'stay',
+    theme: 'Stay / Accommodation',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9840, 112.6326],
+    image: './assets/images/stay/hotel-pelangi-1.jpg',
+    description:
+      'Hotel bernuansa kolonial bersejarah di sisi selatan Alun-Alun Merdeka Kota Malang yang dilengkapi halaman luas serta kolam renang di area tengah hotel.',
+    supportingImages: [
+      './assets/images/stay/hotel-pelangi-1.jpg',
+      './assets/images/stay/hotel-pelangi-2.jpg'
+    ],
+    address: 'Jl. Merdeka Selatan No. 3, Kel. Kauman, Kec. Klojen, Kota Malang.',
+    district: 'Kauman, Klojen',
+    hours: '24 Jam',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Pelangi+Malang'
+  },
+  {
+    id: 'S003',
+    name: 'Homestay Semeru Malang',
+    category: 'stay',
+    theme: 'Stay / Accommodation',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9752, 112.6242],
+    image: './assets/images/stay/homestay-semeru-1.jpg',
+    description:
+      'Penginapan bergaya homestay dan kamar asrama (bunk bed) yang homey di kawasan Jl. Semeru, dekat dengan Taman Slamet, Jl. Besar Ijen, dan area Stadion Gajayana.',
+    supportingImages: [
+      './assets/images/stay/homestay-semeru-1.jpg',
+      './assets/images/stay/homestay-semeru-2.jpg'
+    ],
+    address: 'Jl. Semeru No. 64A, Kel. Oro-oro Dowo, Kec. Klojen, Kota Malang.',
+    district: 'Oro-oro Dowo, Klojen',
+    hours: '24 Jam',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Homestay+Semeru+Malang'
+  },
+  {
+    id: 'S004',
+    name: 'Kertanegara Premium Guest House',
+    category: 'stay',
+    theme: 'Stay / Accommodation',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9738, 112.6176],
+    image: './assets/images/stay/kertanegara-guest-house-1.jpg',
+    description:
+      'Guest house bernuansa hangat dan tenang di kawasan Gading Kasri / Jl. Semeru dengan area parkir luas serta akses dekat menuju kawasan kuliner Jl. Ijen dan Jl. Kawi.',
+    supportingImages: [
+      './assets/images/stay/kertanegara-guest-house-1.jpg',
+      './assets/images/stay/kertanegara-guest-house-2.jpg'
+    ],
+    address: 'Jl. Semeru No. 59, Kel. Gading Kasri, Kec. Klojen, Kota Malang.',
+    district: 'Gading Kasri, Klojen',
+    hours: '24 Jam',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kertanegara+Premium+Guest+House+Malang'
+  },
+  {
+    id: 'S005',
+    name: 'Riche Heritage Hotel',
+    category: 'stay',
+    theme: 'Stay / Accommodation',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9818, 112.6316],
+    image: './assets/images/stay/riche-heritage-hotel-1.jpg',
+    description:
+      'Hotel bersejarah bergaya arsitektur art deco klasik di koridor Kayutangan Heritage (Jl. Basuki Rahmat), tepat di pusat kota dan bersebelahan dengan Alun-Alun Merdeka.',
+    supportingImages: [
+      './assets/images/stay/riche-heritage-hotel-1.jpg',
+      './assets/images/stay/riche-heritage-hotel-2.jpg'
+    ],
+    address: 'Jl. Basuki Rahmat No. 1, Kel. Kauman, Kec. Klojen, Kota Malang.',
+    district: 'Kauman, Klojen',
+    hours: '24 Jam',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Riche+Heritage+Hotel+Malang'
+  },
+
+  /* ========================================================================
      Provisional Culinary & Stay Placeholders (Prototype Samples)
      ======================================================================== */
   {
@@ -348,20 +452,6 @@ window.MalangApp.PROVISIONAL_DESTINATIONS = [
     hours: '16:00 - 23:00 (Placeholder)'
   },
   {
-    id: 'D007',
-    name: 'Stay Sample 02 — Soekarno-Hatta Inn',
-    category: 'stay',
-    isProvisional: true,
-    coordinateStatus: 'provisional-test',
-    coordinates: [-7.9472, 112.6164],
-    image: './assets/images/stay.svg',
-    description:
-      'Provisional northern Lowokwaru stay placeholder to verify marker visibility when panning north.',
-    supportingImages: ['./assets/images/detail-placeholder.svg'],
-    district: 'Lowokwaru (Provisional)',
-    hours: '24 Hours (Placeholder)'
-  },
-  {
     id: 'D008',
     name: 'Culinary Sample 03 — Suhat Night Market',
     category: 'culinary',
@@ -374,20 +464,6 @@ window.MalangApp.PROVISIONAL_DESTINATIONS = [
     supportingImages: ['./assets/images/detail-placeholder.svg'],
     district: 'Lowokwaru (Provisional)',
     hours: '17:00 - 23:30 (Placeholder)'
-  },
-  {
-    id: 'D009',
-    name: 'Stay Sample 03 — Sawojajar Residence',
-    category: 'stay',
-    isProvisional: true,
-    coordinateStatus: 'provisional-test',
-    coordinates: [-7.9735, 112.6584],
-    image: './assets/images/stay.svg',
-    description:
-      'Provisional eastern Kedungkandang accommodation placeholder.',
-    supportingImages: ['./assets/images/detail-placeholder.svg'],
-    district: 'Kedungkandang (Provisional)',
-    hours: '24 Hours (Placeholder)'
   },
   {
     id: 'D011',
