@@ -76,7 +76,10 @@
       return state.allMarkers.filter((m) => {
         const nameMatch = m.name.toLowerCase().includes(q);
         const districtMatch = (m.district || '').toLowerCase().includes(q);
-        return nameMatch || districtMatch;
+        const aliasMatch = Array.isArray(m.searchAliases)
+          ? m.searchAliases.some((alias) => alias.toLowerCase().includes(q))
+          : false;
+        return nameMatch || districtMatch || aliasMatch;
       });
     },
 

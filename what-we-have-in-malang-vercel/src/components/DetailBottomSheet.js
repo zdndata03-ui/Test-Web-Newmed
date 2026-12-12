@@ -98,6 +98,38 @@ function initDetailBottomSheet({ container, store }) {
         ? `https://www.google.com/maps/search/?api=1&query=${item.coordinates[0]},${item.coordinates[1]}`
         : null);
 
+    // Dedicated view for User Reference Location (Address, Category, Coordinates only)
+    if (item.category === 'user_location') {
+      contentEl.innerHTML = `
+        <div class="sheet-hero">
+          <img class="sheet-hero-img" src="${escapeHtml(heroImg)}" alt="${escapeHtml(item.name)}" />
+          <div class="sheet-hero-overlay">
+            <span class="sheet-hero-cat">${escapeHtml(item.theme || cat.name)}</span>
+            <h2 class="sheet-hero-title" id="sheet-hero-title">${escapeHtml(item.name)}</h2>
+          </div>
+        </div>
+
+        <div class="sheet-body">
+          <div class="sheet-section-card">
+            <h3 class="sheet-section-title">Alamat</h3>
+            <p class="sheet-section-body">${escapeHtml(item.address || item.district || 'Kota Malang')}</p>
+          </div>
+
+          <div class="sheet-meta-list">
+            <div class="sheet-meta-item">
+              <span class="sheet-meta-label">Kategori</span>
+              <span class="sheet-meta-val">${escapeHtml(cat.name)}</span>
+            </div>
+            <div class="sheet-meta-item">
+              <span class="sheet-meta-label">Koordinat</span>
+              <span class="sheet-meta-val">${escapeHtml(coordsRaw || 'Pending')}</span>
+            </div>
+          </div>
+        </div>
+      `;
+      return;
+    }
+
     // Dedicated standardized view for Tourism destinations
     if (item.category === 'tourism') {
       const historyBlock = item.historicalValue

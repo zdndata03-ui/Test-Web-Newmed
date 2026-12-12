@@ -396,6 +396,11 @@
   background: var(--color-cream);
 }
 
+.map-ctrl-user-btn {
+  color: var(--color-terracotta);
+  border-color: var(--color-terracotta);
+}
+
 /* Subdistrict labels on the map */
 .kecamatan-label {
   background: transparent;
@@ -479,6 +484,15 @@
 }
 
 /* Subtle category ring accents (not color-only: paired with distinct icon) */
+.marker-pin[data-category="user_location"] .marker-circle {
+  border-color: var(--charcoal);
+  background: var(--terracotta);
+  box-shadow: 0 0 0 3px rgba(185, 154, 98, 0.55), 0 4px 10px rgba(48, 47, 43, 0.34);
+}
+.marker-pin[data-category="user_location"] .marker-icon-svg {
+  color: var(--offwhite);
+}
+
 .marker-pin[data-category="tourism"] .marker-circle {
   border-color: var(--color-olive);
   background: var(--color-offwhite);

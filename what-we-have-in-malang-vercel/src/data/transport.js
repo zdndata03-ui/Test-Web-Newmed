@@ -15,12 +15,17 @@
     return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
   }
 
+  const TRAIN_SCHEDULE_URL =
+    'https://www.traveloka.com/id-id/kereta-api?id=6413206825285487658&adloc=id-id&kw=6413206825285487658_tiket%20kereta%20api%20ekonomi&gmt=b&gn=g&gd=c&gdm=&gcid=672961738012&gdp=&gdt=&gap=&pc=5&cp=6413206825285487658_ID_TR_SM_AU_AL_Google_RSA_ID_GEN_6413206825285487658_TCK&aid=158845549368&wid=kwd-297632094862&fid=&gid=9119212&utm_id=vlQ1EFCM&ad_id=672961738012&target_id=kwd-297632094862&click_id=CjwKCAiA_vPYBhA4EiwAiexW8g7s3EYzyU9JpiXtcr-8kj4xGg4cgjU2O3X_5_VoNpDX8dnbhPNuSRoCgN4QAvD_BwE&group_id=158845549368&gad_source=1&gad_campaignid=20522537249&gbraid=0AAAAADi60UlOiJ25fLm6QTbnZOHy3LckR&gclid=CjwKCAiA_vPYBhA4EiwAiexW8g7s3EYzyU9JpiXtcr-8kj4xGg4cgjU2O3X_5_VoNpDX8dnbhPNuSRoCgN4QAvD_BwE';
+  const BUS_SCHEDULE_URL = 'https://www.traveloka.com/id-id/bus-and-shuttle/route/malang.surabaya';
+  const TRANSJATIM_SCHEDULE_URL = 'https://majadigi.jatimprov.go.id/layanan/transjatim-ajaib-20';
+
   const TRANSPORT_LINKS = [
     {
       id: 'train',
       label: 'Train Hours',
-      url: 'https://booking.kai.id/',
-      description: 'Provisional KAI railway schedule & booking reference',
+      url: TRAIN_SCHEDULE_URL,
+      description: 'Jadwal & tiket kereta api Traveloka',
       iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="6" y="3" width="12" height="13" rx="3"/>
         <path d="M6 10h12"/>
@@ -32,8 +37,8 @@
     {
       id: 'bus',
       label: 'Bus Hours',
-      url: 'https://malangkota.go.id/',
-      description: 'Provisional Kota Malang intercity bus terminal information',
+      url: BUS_SCHEDULE_URL,
+      description: 'Jadwal & rute bus Traveloka Malang–Surabaya',
       iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="5" y="4" width="14" height="13" rx="2.5"/>
         <path d="M5 11h14"/>
@@ -45,8 +50,8 @@
     {
       id: 'trans_jatim',
       label: 'Trans Jatim',
-      url: 'https://dishub.jatimprov.go.id/',
-      description: 'Provisional Trans Jatim regional corridor information',
+      url: TRANSJATIM_SCHEDULE_URL,
+      description: 'Informasi layanan Trans Jatim Majadigi Jatim',
       iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 19V7a2 2 0 0 1 2-2h6"/>
         <rect x="9" y="7" width="11" height="10" rx="2"/>
@@ -72,7 +77,7 @@
         'Simpul utama kereta api Kota Malang yang juga melayani transit Trans Jatim (Pemberhentian Stasiun Malang Kotabaru Barat di Jl. Trunojoyo No. 10 & Timur di Jl. Belakang Stasiun).',
       address: 'Jl. Trunojoyo No. 10 / Jl. Belakang Stasiun, Klojen–Kiduldalem, Kota Malang.',
       district: 'Klojen / Kiduldalem',
-      website: 'https://booking.kai.id/'
+      website: TRAIN_SCHEDULE_URL
     },
     {
       id: 'T002',
@@ -86,7 +91,7 @@
       description:
         'Stasiun kereta api di kawasan selatan Kota Malang untuk layanan perjalanan regional dan antarkota.',
       district: 'Ciptomulyo, Sukun',
-      website: 'https://booking.kai.id/'
+      website: TRAIN_SCHEDULE_URL
     },
     {
       id: 'T003',
@@ -100,7 +105,7 @@
       description:
         'Terminal bus antarkota utama di bagian utara Kota Malang.',
       district: 'Arjosari, Blimbing',
-      website: 'https://malangkota.go.id/'
+      website: BUS_SCHEDULE_URL
     },
 
     /* Curated Trans Jatim Stops (Terminal Hamid Rusdi <-> Terminal Batu) */

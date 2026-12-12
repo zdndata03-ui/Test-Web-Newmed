@@ -29,7 +29,7 @@ function initMapKeyDrawer({ container, store }) {
             .map(
               (cat) => `
             <li class="legend-item">
-              <span class="legend-icon-badge" style="border-color:${cat.accentColor}; color:${cat.accentColor}">
+              <span class="legend-icon-badge" style="${cat.id === 'user_location' ? 'background:#A85F45; border-color:#302F2B; color:#F7F3E9;' : `border-color:${cat.accentColor}; color:${cat.accentColor};`}">
                 ${cat.iconSvg}
               </span>
               <span class="legend-text">

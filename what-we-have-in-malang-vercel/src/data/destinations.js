@@ -7,6 +7,23 @@
 window.MalangApp = window.MalangApp || {};
 window.MalangApp.PROVISIONAL_DESTINATIONS = [
   /* ========================================================================
+     User Reference Location
+     ======================================================================== */
+  {
+    id: 'U001',
+    name: 'Your Location — Institut Asia Malang',
+    category: 'user_location',
+    theme: 'Your Location',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.937973, 112.626623],
+    image: './assets/images/tourism.svg',
+    address: 'Institut Teknologi dan Bisnis Asia Malang, Kel. Mojolangu, Kec. Lowokwaru, Kota Malang.',
+    district: 'Kel. Mojolangu, Kec. Lowokwaru',
+    searchAliases: ['my location', 'your location', 'lokasi saya', 'lokasi kita']
+  },
+
+  /* ========================================================================
      A. Wisata Sejarah dan Arkeologi
      ======================================================================== */
   {

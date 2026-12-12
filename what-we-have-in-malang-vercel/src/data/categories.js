@@ -7,6 +7,19 @@
 (function (app) {
   const CATEGORY_CONFIG = [
   {
+    id: 'user_location',
+    name: 'Your Location',
+    filterLabel: 'Your Location',
+    inFilterBar: false,
+    status: 'active',
+    description: 'Titik lokasi pengguna saat ini sebagai acuan navigasi.',
+    accentColor: '#A85F45',
+    iconSvg: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="8.2" r="4.3"/>
+      <path d="M5.2 20.2a6.8 6.8 0 0 1 13.6 0"/>
+    </svg>`
+  },
+  {
     id: 'tourism',
     name: 'Tourist Destination',
     filterLabel: 'Tourism',

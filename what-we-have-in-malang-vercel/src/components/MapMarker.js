@@ -2,6 +2,7 @@
   const { getCategoryById } = app;
 
 const FALLBACK_IMAGE_BY_CAT = {
+  user_location: './assets/images/tourism.svg',
   tourism: './assets/images/tourism.svg',
   culinary: './assets/images/culinary.svg',
   stay: './assets/images/stay.svg',

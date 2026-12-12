@@ -27,6 +27,12 @@ function initMapView({ container, store }) {
     <div class="map-hud-controls" role="group" aria-label="Map zoom and recenter controls">
       <button type="button" class="map-ctrl-btn" data-map-action="zoom-in" aria-label="Zoom in">+</button>
       <button type="button" class="map-ctrl-btn" data-map-action="zoom-out" aria-label="Zoom out">&minus;</button>
+      <button type="button" class="map-ctrl-btn map-ctrl-user-btn" data-map-action="your-location" aria-label="Your Location" title="Your Location">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8.2" r="4.3"/>
+          <path d="M5.2 20.2a6.8 6.8 0 0 1 13.6 0"/>
+        </svg>
+      </button>
       <button type="button" class="map-ctrl-btn" data-map-action="recenter" aria-label="Recenter on Kota Malang">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="3"/>
@@ -310,6 +316,12 @@ function initMapView({ container, store }) {
     const action = btn.dataset.mapAction;
     if (action === 'zoom-in') map.zoomIn();
     if (action === 'zoom-out') map.zoomOut();
+    if (action === 'your-location') {
+      const userMarker = store.getState().allMarkers.find((m) => m.category === 'user_location');
+      if (userMarker) {
+        store.selectFromSearch(userMarker.id);
+      }
+    }
     if (action === 'recenter') {
       map.setView(MALANG_DEFAULT_CENTER, MALANG_DEFAULT_ZOOM, { animate: true });
     }
