@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#E9E0CC" />
+  <title>What We Have in Malang — Interactive Map Prototype</title>
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="./styles/tokens.css" />
+  <link rel="stylesheet" href="./styles/base.css" />
+  <link rel="stylesheet" href="./styles/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header" id="header-search-slot"></header>
+
+    <div id="category-filter-slot"></div>
+
+    <main class="main-layout">
+      <section class="map-column" aria-label="Kota Malang Interactive Map">
+        <div class="map-card" id="map-view-slot"></div>
+      </section>
+
+      <aside class="info-column" aria-label="Transport and Prototype Information">
+        <div id="transport-bar-slot"></div>
+        <div id="supporting-info-slot"></div>
+      </aside>
+    </main>
+  </div>
+
+  <div id="map-key-slot"></div>
+  <div id="detail-sheet-slot"></div>
+
+  <script defer src="./vendor/leaflet/leaflet.js"></script>
+  <script defer src="./src/data/geo/malang_boundary.js"></script>
+  <script defer src="./src/data/geo/malang_base_vectors.js"></script>
+  <script defer src="./src/data/categories.js"></script>
+  <script defer src="./src/data/destinations.js"></script>
+  <script defer src="./src/data/transport.js"></script>
+  <script defer src="./src/state/store.js"></script>
+  <script defer src="./src/components/MapMarker.js"></script>
+  <script defer src="./src/components/MapView.js"></script>
+  <script defer src="./src/components/HeaderSearch.js"></script>
+  <script defer src="./src/components/CategoryFilter.js"></script>
+  <script defer src="./src/components/TransportBar.js"></script>
+  <script defer src="./src/components/SupportingInfo.js"></script>
+  <script defer src="./src/components/MapKeyDrawer.js"></script>
+  <script defer src="./src/components/DetailBottomSheet.js"></script>
+  <script defer src="./src/main.js"></script>
+</body>
+</html>

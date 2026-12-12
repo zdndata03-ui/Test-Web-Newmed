@@ -1,0 +1,84 @@
+/* ==========================================================================
+   Mobile-First Base Styles & Responsive Grid
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  line-height: 1.45;
+  overscroll-behavior-y: contain;
+  padding-top: var(--safe-top);
+  padding-bottom: calc(16px + var(--safe-bottom));
+  padding-left: var(--safe-left);
+  padding-right: var(--safe-right);
+}
+
+button,
+input {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-terracotta);
+  outline-offset: 2px;
+}
+
+/* App Shell — Unified Mobile-Style Single-Column Layout Across Mobile & Desktop */
+.app-shell {
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 12px 14px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.main-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.map-column {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.info-column {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+/* Subtle breathing room on larger screens while preserving mobile layout */
+@media (min-width: 768px) {
+  .app-shell {
+    padding: 18px 20px 32px;
+    gap: 14px;
+  }
+}

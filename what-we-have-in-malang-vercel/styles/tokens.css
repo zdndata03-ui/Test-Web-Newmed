@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Malang Heritage Design Tokens (Prototype Reference Palette)
+   ========================================================================== */
+:root {
+  /* Palette */
+  --color-cream: #E9E0CC;         /* Primary background: Warm Heritage Cream */
+  --color-stone: #D5D0C2;         /* Main map background: Soft Stone */
+  --color-terracotta: #A85F45;    /* Primary accent: Heritage Terracotta */
+  --color-terracotta-dark: #8B4B35;
+  --color-olive: #68765A;         /* Secondary accent: Muted Olive */
+  --color-olive-soft: #DCE0D4;
+  --color-gold: #B99A62;          /* Highlight: Antique Gold */
+  --color-charcoal: #302F2B;      /* Main text: Dark Charcoal */
+  --color-charcoal-muted: #5C5952;
+  --color-offwhite: #F7F3E9;      /* Secondary surface: Warm Off-white */
+  --color-border: rgba(48, 47, 43, 0.16);
+  --color-border-strong: rgba(48, 47, 43, 0.32);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing & Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Shadows (subtle heritage ink elevation, no neon/heavy glow) */
+  --shadow-sm: 0 2px 6px rgba(48, 47, 43, 0.10);
+  --shadow-md: 0 6px 18px rgba(48, 47, 43, 0.14);
+  --shadow-lg: 0 -8px 28px rgba(48, 47, 43, 0.18);
+
+  /* Safe areas for mobile browsers */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  /* Z-index layers */
+  --z-map: 10;
+  --z-map-controls: 1050;
+  --z-search-dropdown: 1400;
+  --z-backdrop: 1500;
+  --z-map-key: 1600;
+  --z-bottom-sheet: 1700;
+}

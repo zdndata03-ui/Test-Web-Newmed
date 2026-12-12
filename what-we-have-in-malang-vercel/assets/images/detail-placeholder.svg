@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Supporting Media Placeholder">
+  <rect width="400" height="300" fill="#E9E0CC"/>
+  <rect x="14" y="14" width="372" height="272" rx="8" fill="none" stroke="#302F2B" stroke-width="2" stroke-dasharray="8 6" opacity="0.45"/>
+  <line x1="20" y1="20" x2="380" y2="280" stroke="#302F2B" stroke-width="1.5" opacity="0.25"/>
+  <line x1="380" y1="20" x2="20" y2="280" stroke="#302F2B" stroke-width="1.5" opacity="0.25"/>
+  <rect x="125" y="128" width="150" height="44" rx="22" fill="#F7F3E9" stroke="#302F2B" stroke-width="1.5"/>
+  <text x="200" y="155" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="700" fill="#302F2B">Supporting Photo</text>
+</svg>
