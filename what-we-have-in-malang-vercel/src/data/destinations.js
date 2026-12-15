@@ -446,6 +446,56 @@ window.MalangApp.PROVISIONAL_DESTINATIONS = [
     hours: '24 Jam',
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Santika+Premiere+Malang'
   },
+  {
+    id: 'S009',
+    name: 'Hotel Tugu Malang',
+    category: 'stay',
+    theme: 'Stay / Accommodation',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9773, 112.6331],
+    image: './assets/images/stay/hotel-tugu-malang-1.jpg',
+    value:
+      'Menawarkan pengalaman menginap yang menggabungkan akomodasi mewah dengan sejarah dan budaya Indonesia.',
+    description:
+      'Memiliki konsep living museum dengan koleksi barang antik, artefak sejarah, serta perpaduan budaya Jawa dan Tionghoa.',
+    attractions:
+      'Interior klasik, koleksi benda bersejarah, restoran tematik, taman tropis, dan pengalaman wisata budaya di dalam hotel.',
+    supportingImages: [
+      './assets/images/stay/hotel-tugu-malang-1.jpg',
+      './assets/images/stay/hotel-tugu-malang-2.jpg'
+    ],
+    address: 'Jl. Tugu No. 3, Kel. Kauman, Kec. Klojen, Kota Malang.',
+    district: 'Kauman, Klojen',
+    budget:
+      'Weekday: Rp1.400.000–2.000.000/malam\nWeekend: Rp1.600.000–2.500.000/malam',
+    bookingUrl: 'https://tuguhotels.com/hotels/malang/booking/',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Tugu+Malang'
+  },
+  {
+    id: 'S010',
+    name: 'Onotaki Inn Syariah Boutique Hotel',
+    category: 'stay',
+    theme: 'Stay / Accommodation',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9525, 112.6311],
+    image: './assets/images/stay.svg',
+    value:
+      'Menawarkan pengalaman menginap dengan konsep tematik Jepang yang nyaman dan relatif terjangkau.',
+    description:
+      'Menggabungkan estetika Jepang dengan konsep penginapan syariah dalam skala boutique hotel.',
+    attractions:
+      'Desain interior bertema Jepang, kafe dengan hidangan Jepang seperti takoyaki dan gyoza, serta rooftop café untuk bersantai.',
+    address: 'Jl. Bungur No. 25, Kel. Lowokwaru, Kec. Lowokwaru, Kota Malang.',
+    district: 'Lowokwaru',
+    budget:
+      'Weekday: Rp300.000–420.000/malam\nWeekend: Rp350.000–500.000/malam',
+    bookingUrl:
+      'https://www.traveloka.com/id-id/hotel/indonesia/onotaki-inn-syariah-boutique-hotel-9000007991201',
+    googleMapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Onotaki+Inn+Syariah+Boutique+Hotel+Malang'
+  },
 
   /* ========================================================================
      Culinary (User-Provided Photo Assets)
@@ -649,31 +699,5 @@ window.MalangApp.PROVISIONAL_DESTINATIONS = [
     district: 'Kauman, Klojen',
     hours: 'Setiap hari: 08.00 – 21.30 WIB',
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Toko+Oen+Malang'
-  },
-
-  /* ========================================================================
-     Provisional Stay Placeholder (Prototype Sample)
-     ======================================================================== */
-  {
-    id: 'D001',
-    name: 'Hotel Tugu Malang (Sample)',
-    category: 'stay',
-    isProvisional: true,
-    coordinateStatus: 'provisional-test',
-    coordinates: [-7.9773, 112.6331],
-    image: './assets/images/stay.svg',
-    description:
-      'Provisional heritage stay placeholder near the central Tugu area. Used to test the two-tap marker preview and expandable bottom-sheet layout.',
-    supportingText: [
-      'Placeholder supporting section 01: Heritage architecture, courtyard dining notes, and visitor arrival guidance will be populated once verified research is complete.',
-      'Placeholder supporting section 02: Additional room types, accessibility details, and historic collection highlights belong here.'
-    ],
-    supportingImages: [
-      './assets/images/detail-placeholder.svg',
-      './assets/images/stay.svg'
-    ],
-    district: 'Klojen (Provisional)',
-    hours: '24 Hours (Placeholder)',
-    website: 'https://www.tuguhotels.com/'
   }
 ];

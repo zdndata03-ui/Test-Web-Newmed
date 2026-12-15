@@ -130,9 +130,31 @@ function initDetailBottomSheet({ container, store }) {
       return;
     }
 
-    // Dedicated view for Stay & Culinary entries with real photo gallery & Google Maps link
+    // Dedicated view for Stay & Culinary entries with real photo gallery, structured details & booking/maps links
     if ((item.category === 'stay' || item.category === 'culinary') && !item.isProvisional) {
-      const sectionLabel = item.category === 'stay' ? 'Informasi Penginapan' : 'Informasi Kuliner';
+      const valueBlock = item.value
+        ? `<div class="sheet-section-card is-highlight">
+             <h3 class="sheet-section-title">Value</h3>
+             <p class="sheet-lead-desc">${escapeHtml(item.value)}</p>
+           </div>`
+        : '';
+      const sectionLabel = item.value
+        ? 'Keunikan'
+        : item.category === 'stay'
+          ? 'Informasi Penginapan'
+          : 'Informasi Kuliner';
+      const attractionsBlock = item.attractions
+        ? `<div class="sheet-section-card">
+             <h3 class="sheet-section-title">Daya Tarik</h3>
+             <p class="sheet-section-body">${escapeHtml(item.attractions)}</p>
+           </div>`
+        : '';
+      const budgetBlock = item.budget
+        ? `<div class="sheet-section-card">
+             <h3 class="sheet-section-title">Estimasi Budget</h3>
+             <p class="sheet-section-body">${escapeHtml(item.budget).replaceAll('\n', '<br />')}</p>
+           </div>`
+        : '';
       const hoursBlock = item.hours
         ? `<div class="sheet-section-card">
              <h3 class="sheet-section-title">Jam Operasional</h3>
@@ -153,6 +175,17 @@ function initDetailBottomSheet({ container, store }) {
                </div>
              </div>`
           : '';
+      const bookingBtnHtml = item.bookingUrl
+        ? `<a
+             class="sheet-external-btn is-secondary"
+             href="${escapeHtml(item.bookingUrl)}"
+             target="_blank"
+             rel="noopener noreferrer"
+           >
+             <span>Website / Booking</span>
+             <span aria-hidden="true">&#8599;</span>
+           </a>`
+        : '';
 
       contentEl.innerHTML = `
         <div class="sheet-hero">
@@ -164,18 +197,22 @@ function initDetailBottomSheet({ container, store }) {
         </div>
 
         <div class="sheet-body">
-          <div class="sheet-section-card is-highlight">
+          ${valueBlock}
+
+          <div class="sheet-section-card${item.value ? '' : ' is-highlight'}">
             <h3 class="sheet-section-title">${sectionLabel}</h3>
-            <p class="sheet-lead-desc">${escapeHtml(description)}</p>
+            <p class="${item.value ? 'sheet-section-body' : 'sheet-lead-desc'}">${escapeHtml(description)}</p>
           </div>
 
+          ${attractionsBlock}
           ${galleryHtml}
 
           <div class="sheet-section-card">
-            <h3 class="sheet-section-title">Alamat</h3>
+            <h3 class="sheet-section-title">${item.value || item.budget ? 'Lokasi' : 'Alamat'}</h3>
             <p class="sheet-section-body">${escapeHtml(item.address || item.district || 'Kota Malang')}</p>
           </div>
 
+          ${budgetBlock}
           ${hoursBlock}
 
           <div class="sheet-meta-list">
@@ -188,6 +225,8 @@ function initDetailBottomSheet({ container, store }) {
               <span class="sheet-meta-val">${escapeHtml(coordsRaw || 'Pending')}</span>
             </div>
           </div>
+
+          ${bookingBtnHtml}
 
           ${
             googleMapsHref

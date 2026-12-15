@@ -1258,3 +1258,11 @@
 .sheet-external-btn:hover {
   background: var(--color-terracotta-dark);
 }
+
+.sheet-external-btn.is-secondary {
+  background: var(--color-olive);
+}
+
+.sheet-external-btn.is-secondary:hover {
+  background: #556149;
+}
