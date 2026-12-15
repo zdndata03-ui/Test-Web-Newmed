@@ -130,8 +130,15 @@ function initDetailBottomSheet({ container, store }) {
       return;
     }
 
-    // Dedicated view for Stay accommodations with real photo gallery & Google Maps link
-    if (item.category === 'stay' && !item.isProvisional) {
+    // Dedicated view for Stay & Culinary entries with real photo gallery & Google Maps link
+    if ((item.category === 'stay' || item.category === 'culinary') && !item.isProvisional) {
+      const sectionLabel = item.category === 'stay' ? 'Informasi Penginapan' : 'Informasi Kuliner';
+      const hoursBlock = item.hours
+        ? `<div class="sheet-section-card">
+             <h3 class="sheet-section-title">Jam Operasional</h3>
+             <p class="sheet-section-body">${escapeHtml(item.hours).replaceAll('\n', '<br />')}</p>
+           </div>`
+        : '';
       const galleryHtml =
         Array.isArray(item.supportingImages) && item.supportingImages.length
           ? `<div class="sheet-section-card">
@@ -158,7 +165,7 @@ function initDetailBottomSheet({ container, store }) {
 
         <div class="sheet-body">
           <div class="sheet-section-card is-highlight">
-            <h3 class="sheet-section-title">Informasi Penginapan</h3>
+            <h3 class="sheet-section-title">${sectionLabel}</h3>
             <p class="sheet-lead-desc">${escapeHtml(description)}</p>
           </div>
 
@@ -168,6 +175,8 @@ function initDetailBottomSheet({ container, store }) {
             <h3 class="sheet-section-title">Alamat</h3>
             <p class="sheet-section-body">${escapeHtml(item.address || item.district || 'Kota Malang')}</p>
           </div>
+
+          ${hoursBlock}
 
           <div class="sheet-meta-list">
             <div class="sheet-meta-item">

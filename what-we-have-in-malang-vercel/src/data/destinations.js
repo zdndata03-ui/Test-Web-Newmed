@@ -386,9 +386,273 @@ window.MalangApp.PROVISIONAL_DESTINATIONS = [
     hours: '24 Jam',
     googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Riche+Heritage+Hotel+Malang'
   },
+  {
+    id: 'S006',
+    name: 'The Shalimar Boutique Hotel Malang',
+    category: 'stay',
+    theme: 'Stay / Accommodation',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9718, 112.6238],
+    image: './assets/images/stay/the-shalimar-boutique-hotel-1.jpg',
+    description:
+      'Hotel butik bintang lima bergaya arsitektur kolonial Art Deco tahun 1930-an di kawasan tenang Jalan Cerme dekat Taman Malabar dan Jl. Besar Ijen, lengkap dengan fasilitas spa, kolam renang, dan nuansa klasik.',
+    supportingImages: [
+      './assets/images/stay/the-shalimar-boutique-hotel-1.jpg',
+      './assets/images/stay/the-shalimar-boutique-hotel-2.jpg'
+    ],
+    address: 'Jl. Cerme No. 16, Kel. Oro-oro Dowo, Kec. Klojen, Kota Malang.',
+    district: 'Oro-oro Dowo, Klojen',
+    hours: '24 Jam',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=The+Shalimar+Boutique+Hotel+Malang'
+  },
+  {
+    id: 'S007',
+    name: 'Grand Mercure Malang Mirama',
+    category: 'stay',
+    theme: 'Stay / Accommodation',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9422, 112.6485],
+    image: './assets/images/stay/grand-mercure-malang-mirama-1.jpg',
+    description:
+      'Hotel modern bertingkat tinggi di koridor utara Kota Malang dengan fasilitas grand ballroom berkapasitas besar, panorama pegunungan Malang, serta akses cepat ke kawasan Blimbing dan pintu tol Singosari.',
+    supportingImages: [
+      './assets/images/stay/grand-mercure-malang-mirama-1.jpg',
+      './assets/images/stay/grand-mercure-malang-mirama-2.jpg'
+    ],
+    address: 'Jl. Raden Panji Suroso No. 7, Kel. Purwodadi, Kec. Blimbing, Kota Malang.',
+    district: 'Purwodadi, Blimbing',
+    hours: '24 Jam',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Grand+Mercure+Malang+Mirama'
+  },
+  {
+    id: 'S008',
+    name: 'Hotel Santika Premiere Malang',
+    category: 'stay',
+    theme: 'Stay / Accommodation',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9578, 112.6378],
+    image: './assets/images/stay/hotel-santika-premiere-malang-1.jpg',
+    description:
+      'Hotel berbintang empat bernuansa bata merah tropis dengan kolam renang terbuka di halaman tengah (courtyard) yang dikelilingi balkon kamar di kawasan strategis Jalan Letjen Sutoyo.',
+    supportingImages: [
+      './assets/images/stay/hotel-santika-premiere-malang-1.jpg',
+      './assets/images/stay/hotel-santika-premiere-malang-2.jpg'
+    ],
+    address: 'Jl. Letjen Sutoyo No. 79, Kel. Lowokwaru, Kec. Lowokwaru, Kota Malang.',
+    district: 'Lowokwaru',
+    hours: '24 Jam',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Hotel+Santika+Premiere+Malang'
+  },
 
   /* ========================================================================
-     Provisional Culinary & Stay Placeholders (Prototype Samples)
+     Culinary (User-Provided Photo Assets)
+     ======================================================================== */
+  {
+    id: 'C001',
+    name: 'Bakso President Malang',
+    category: 'culinary',
+    theme: 'Kuliner Legendaris Malang',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9623, 112.6368],
+    image: './assets/images/culinary/bakso-president-malang-1.jpg',
+    description:
+      'Kedai bakso legendaris di Kota Malang sejak era 1970-an yang terkenal dengan sajian bakso bakar, bakso urat, dan lokasi ikoniknya persis di tepi rel kereta api aktif.',
+    supportingImages: [
+      './assets/images/culinary/bakso-president-malang-1.jpg',
+      './assets/images/culinary/bakso-president-malang-2.jpg'
+    ],
+    address: 'Jl. Batanghari No. 5, Kel. Rampal Celaket, Kec. Klojen, Kota Malang.',
+    district: 'Rampal Celaket, Klojen',
+    hours: 'Setiap hari: 08.00 – 21.30 WIB',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Bakso+President+Malang'
+  },
+  {
+    id: 'C002',
+    name: 'Cafe Bunker Gedong Ijen',
+    category: 'culinary',
+    theme: 'Kafe Heritage & Sejarah',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9764, 112.6215],
+    image: './assets/images/culinary/cafe-bunker-gedong-ijen-1.jpg',
+    description:
+      'Kafe berkonsep bangunan kolonial Belanda di kawasan Ijen yang memiliki bunker bawah tanah bersejarah dari era 1930-an serta area nongkrong indoor dan taman luar ruang.',
+    supportingImages: [
+      './assets/images/culinary/cafe-bunker-gedong-ijen-1.jpg',
+      './assets/images/culinary/cafe-bunker-gedong-ijen-2.jpg'
+    ],
+    address: 'Jl. Terusan Ijen No. 2B, Kel. Bareng, Kec. Klojen, Kota Malang.',
+    district: 'Bareng, Klojen',
+    hours: 'Senin – Jumat: 10.00 – 23.00 WIB\nSabtu – Minggu: 07.00 – 23.00 WIB',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Cafe+Bunker+Gedong+Ijen+Malang'
+  },
+  {
+    id: 'C003',
+    name: 'Comic Cafe',
+    category: 'culinary',
+    theme: 'Kafe Tematik & Board Game',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9542, 112.6218],
+    image: './assets/images/culinary/comic-cafe-1.jpg',
+    description:
+      'Kafe tematik di kawasan Soekarno-Hatta / Jatimulyo yang memadukan sajian makanan dan minuman dengan koleksi komik, action figure, serta permainan board game untuk pengunjung.',
+    supportingImages: [
+      './assets/images/culinary/comic-cafe-1.jpg',
+      './assets/images/culinary/comic-cafe-2.jpg'
+    ],
+    address: 'Jl. Bunga Coklat No. 11, Kel. Jatimulyo, Kec. Lowokwaru, Kota Malang.',
+    district: 'Jatimulyo, Lowokwaru',
+    hours: 'Selasa – Minggu: 13.00 – 22.00 WIB (Senin tutup)',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Comic+Cafe+Malang'
+  },
+  {
+    id: 'C004',
+    name: 'Frutopia',
+    category: 'culinary',
+    theme: 'Minuman Buah Segar & Sehat',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9490, 112.6235],
+    image: './assets/images/culinary/frutopia-1.jpg',
+    description:
+      'Kedai minuman berbahan buah segar alami seperti jus, smoothies, dan fruit blend tanpa tambahan pemanis buatan dengan suasana tempat yang bersih dan modern.',
+    supportingImages: [
+      './assets/images/culinary/frutopia-1.jpg',
+      './assets/images/culinary/frutopia-2.jpg'
+    ],
+    address: 'Jl. Junggo No. 10, Kec. Lowokwaru, Kota Malang.',
+    district: 'Lowokwaru',
+    hours: 'Setiap hari: 07.00 – 21.00 WIB',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Frutopia+Jl.+Junggo+Malang'
+  },
+  {
+    id: 'C005',
+    name: 'Kampung Wisata Sanan',
+    category: 'culinary',
+    theme: 'Sentra Kuliner & Oleh-Oleh Tempe',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9606, 112.6435],
+    image: './assets/images/culinary/kampung-wisata-sanan-1.jpg',
+    description:
+      'Sentra industri rumah tangga sekaligus pusat wisata kuliner oleh-oleh tempe dan keripik tempe aneka rasa khas Kota Malang yang telah berdiri secara turun-temurun.',
+    supportingImages: [
+      './assets/images/culinary/kampung-wisata-sanan-1.jpg',
+      './assets/images/culinary/kampung-wisata-sanan-2.jpg'
+    ],
+    address: 'Jl. Sanan Gang III, Kel. Purwantoro, Kec. Blimbing, Kota Malang.',
+    district: 'Purwantoro, Blimbing',
+    hours: 'Kawasan 24 Jam (Sentra oleh-oleh umumnya 08.00 – 20.00 WIB)',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kampung+Wisata+Sanan+Malang'
+  },
+  {
+    id: 'C006',
+    name: 'Laoban Kopitiam Malang',
+    category: 'culinary',
+    theme: 'Kopitiam & Sarapan Pagi',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9452, 112.6168],
+    image: './assets/images/culinary/laoban-kopitiam-malang-1.jpg',
+    description:
+      'Kedai kopitiam populer dengan menu khas kaya toast, roti bakar srikaya, mie laksa, dimsum, serta kopi tarik hangat bernuansa klasik modern.',
+    supportingImages: [
+      './assets/images/culinary/laoban-kopitiam-malang-1.jpg',
+      './assets/images/culinary/laoban-kopitiam-malang-2.jpg'
+    ],
+    address: 'Jl. Soekarno Hatta Indah No. 17, Kel. Mojolangu, Kec. Lowokwaru, Kota Malang.',
+    district: 'Mojolangu, Lowokwaru',
+    hours: 'Setiap hari: 07.00 – 21.00 WIB',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Laoban+Kopitiam+Malang'
+  },
+  {
+    id: 'C007',
+    name: 'Maguroya Sushi Dining',
+    category: 'culinary',
+    theme: 'Restoran Jepang & Sushi',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9788, 112.6165],
+    image: './assets/images/culinary/maguroya-sushi-dining-1.jpg',
+    description:
+      'Restoran Jepang di kawasan Jalan Kawi yang menyajikan beragam hidangan sushi, sashimi, donburi, dan menu khas Jepang bergaya interior kayu minimalis.',
+    supportingImages: [
+      './assets/images/culinary/maguroya-sushi-dining-1.jpg',
+      './assets/images/culinary/maguroya-sushi-dining-2.jpg'
+    ],
+    address: 'Jl. Kawi Ruko No. 51, Kel. Bareng, Kec. Klojen, Kota Malang.',
+    district: 'Bareng, Klojen',
+    hours: 'Senin – Minggu: 12.00 – 15.00 & 18.00 – 21.00 WIB (Selasa tutup)',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Maguroya+Sushi+Dining+Malang'
+  },
+  {
+    id: 'C008',
+    name: 'Setumpuk',
+    category: 'culinary',
+    theme: 'Kuliner Stirfry & Rice Bowl',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9746, 112.6268],
+    image: './assets/images/culinary/setumpuk-1.jpg',
+    description:
+      'Tempat makan berkonsep oseng Nusantara dan stirfry prasmanan pilih topping sendiri di kawasan Jalan Bromo dengan sajian hangat dan bumbu khas rumahan.',
+    supportingImages: [
+      './assets/images/culinary/setumpuk-1.jpg',
+      './assets/images/culinary/setumpuk-2.jpg'
+    ],
+    address: 'Jl. Bromo No. 33, Kel. Oro-oro Dowo, Kec. Klojen, Kota Malang.',
+    district: 'Oro-oro Dowo, Klojen',
+    hours: 'Setiap hari: 09.00 – 21.30 WIB',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Setumpuk+Jl.+Bromo+Malang'
+  },
+  {
+    id: 'C009',
+    name: 'Taman Indie Resto',
+    category: 'culinary',
+    theme: 'Restoran Jawa & Nuansa Alam',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9397, 112.6642],
+    image: './assets/images/culinary/taman-indie-resto-1.jpg',
+    description:
+      'Restoran keluarga bernuansa pendopo Jawa asri di tepi sungai kawasan Araya dengan menu masakan tradisional Nusantara dan suasana taman hijau yang sejuk.',
+    supportingImages: [
+      './assets/images/culinary/taman-indie-resto-1.jpg',
+      './assets/images/culinary/taman-indie-resto-2.jpg'
+    ],
+    address: 'Jl. Araya Megah No. 9, Kel. Pandanwangi, Kec. Blimbing, Kota Malang.',
+    district: 'Pandanwangi, Blimbing',
+    hours: 'Selasa – Minggu: 11.00 – 21.00 WIB (Senin tutup)',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Taman+Indie+Resto+Malang'
+  },
+  {
+    id: 'C010',
+    name: 'Toko Oen Malang',
+    category: 'culinary',
+    theme: 'Kuliner Heritage & Es Krim Klasik',
+    isProvisional: false,
+    coordinateStatus: 'osm-poi',
+    coordinates: [-7.9806, 112.6305],
+    image: './assets/images/culinary/toko-oen-malang-1.jpg',
+    description:
+      'Restoran sekaligus toko es krim klasik peninggalan era kolonial sejak 1930 di koridor Kayutangan Heritage yang mempertahankan resep es krim rumahan dan menu Eropa-Nusantara.',
+    supportingImages: [
+      './assets/images/culinary/toko-oen-malang-1.jpg',
+      './assets/images/culinary/toko-oen-malang-2.jpg'
+    ],
+    address: 'Jl. Jenderal Basuki Rahmat No. 5, Kel. Kauman, Kec. Klojen, Kota Malang.',
+    district: 'Kauman, Klojen',
+    hours: 'Setiap hari: 08.00 – 21.30 WIB',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Toko+Oen+Malang'
+  },
+
+  /* ========================================================================
+     Provisional Stay Placeholder (Prototype Sample)
      ======================================================================== */
   {
     id: 'D001',
@@ -411,67 +675,5 @@ window.MalangApp.PROVISIONAL_DESTINATIONS = [
     district: 'Klojen (Provisional)',
     hours: '24 Hours (Placeholder)',
     website: 'https://www.tuguhotels.com/'
-  },
-  {
-    id: 'D003',
-    name: 'Culinary Sample 01 — Toko Oen Corner',
-    category: 'culinary',
-    isProvisional: true,
-    coordinateStatus: 'provisional-test',
-    coordinates: [-7.9803, 112.6309],
-    image: './assets/images/culinary.svg',
-    description:
-      'Provisional culinary entry for testing category filtering and search selection transitions.',
-    supportingText: [
-      'Placeholder supporting section 01: Classic Malang culinary spot summary, signature menu items, and seating notes.',
-      'Placeholder supporting section 02: Price range and peak visiting hours.'
-    ],
-    supportingImages: [
-      './assets/images/detail-placeholder.svg',
-      './assets/images/culinary.svg'
-    ],
-    district: 'Klojen (Provisional)',
-    hours: '08:00 - 21:00 (Placeholder)',
-    website: 'https://malangkota.go.id/'
-  },
-  {
-    id: 'D005',
-    name: 'Culinary Sample 02 — Ijen Street Eats',
-    category: 'culinary',
-    isProvisional: true,
-    coordinateStatus: 'provisional-test',
-    coordinates: [-7.9708, 112.6238],
-    image: './assets/images/culinary.svg',
-    description:
-      'Provisional culinary sample along the western boulevard zone for testing viewport panning.',
-    supportingText: [
-      'Placeholder supporting section 01: Street food & cafe cluster notes along the boulevard.'
-    ],
-    supportingImages: ['./assets/images/detail-placeholder.svg'],
-    district: 'Klojen (Provisional)',
-    hours: '16:00 - 23:00 (Placeholder)'
-  },
-  {
-    id: 'D008',
-    name: 'Culinary Sample 03 — Suhat Night Market',
-    category: 'culinary',
-    isProvisional: true,
-    coordinateStatus: 'provisional-test',
-    coordinates: [-7.9435, 112.6202],
-    image: './assets/images/culinary.svg',
-    description:
-      'Provisional culinary marker in Lowokwaru for search and zoom testing.',
-    supportingImages: ['./assets/images/detail-placeholder.svg'],
-    district: 'Lowokwaru (Provisional)',
-    hours: '17:00 - 23:30 (Placeholder)'
-  },
-  {
-    id: 'D011',
-    name: 'Minimal Optional-Fields Sample',
-    category: 'culinary',
-    isProvisional: true,
-    coordinateStatus: 'provisional-test',
-    coordinates: [-7.9622, 112.6371]
-    /* Intentionally omits optional fields to verify fallback safety */
   }
 ];
