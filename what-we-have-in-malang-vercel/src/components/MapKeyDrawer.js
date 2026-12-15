@@ -1,13 +1,23 @@
 (function (app) {
-  const { getConfirmedCategories, getReservedSlots } = app;
+  const {
+    getConfirmedCategories,
+    getReservedSlots,
+    TOURISM_SUBTYPE_CONFIG,
+    PRICE_TIER_CONFIG,
+    getCategoryById
+  } = app;
 
 /**
  * Data-driven Map Key / Legend Drawer.
- * Renders confirmed categories first, plus expandable reserved spare icon slots.
+ * Renders confirmed categories, Tourism subtypes, Hotel & Culinary price tiers, plus reserved slots.
  */
 function initMapKeyDrawer({ container, store }) {
   const confirmed = getConfirmedCategories();
   const reserved = getReservedSlots();
+  const tourismSubtypes = Object.values(TOURISM_SUBTYPE_CONFIG || {});
+  const priceTiers = Object.values(PRICE_TIER_CONFIG || {});
+  const stayIconSvg = getCategoryById('stay').iconSvg;
+  const culinaryIconSvg = getCategoryById('culinary').iconSvg;
 
   container.innerHTML = `
     <div class="drawer-backdrop" id="map-key-backdrop" aria-hidden="true"></div>
@@ -41,6 +51,51 @@ function initMapKeyDrawer({ container, store }) {
             )
             .join('')}
         </ul>
+
+        <div class="legend-subsection">
+          <h3 class="legend-subtitle">Jenis Wisata (Tourism)</h3>
+          <ul class="legend-list">
+            ${tourismSubtypes
+              .map(
+                (sub) => `
+              <li class="legend-item">
+                <span class="legend-icon-badge" style="background:${sub.bgColor}; border-color:${sub.color}; color:${sub.color};">
+                  ${sub.iconSvg}
+                </span>
+                <span class="legend-text">
+                  <span class="legend-name">${sub.shortLabel}</span>
+                  <span class="legend-desc">${sub.description}</span>
+                </span>
+              </li>
+            `
+              )
+              .join('')}
+          </ul>
+        </div>
+
+        <div class="legend-subsection">
+          <h3 class="legend-subtitle">Kategori Harga (Hotel &amp; Kuliner)</h3>
+          <ul class="legend-list">
+            ${priceTiers
+              .map(
+                (tier) => `
+              <li class="legend-item">
+                <span class="legend-icon-badge${tier.isGold ? ' is-gold-tier' : ''}" style="background:${tier.stayBg}; border-color:${tier.stayBorder}; color:${tier.stayIcon};">
+                  ${stayIconSvg}
+                </span>
+                <span class="legend-text">
+                  <span class="legend-name">${tier.label}</span>
+                  <span class="legend-desc">${tier.isGold ? 'Ikon warna emas untuk Hotel & Kuliner kelas mahal/premium.' : 'Hotel & Kuliner kelas ' + tier.shortLabel + '.'}</span>
+                </span>
+                <span class="legend-icon-badge${tier.isGold ? ' is-gold-tier' : ''}" style="background:${tier.culinaryBg}; border-color:${tier.culinaryBorder}; color:${tier.culinaryIcon};">
+                  ${culinaryIconSvg}
+                </span>
+              </li>
+            `
+              )
+              .join('')}
+          </ul>
+        </div>
 
         <div class="legend-reserved-section">
           <button

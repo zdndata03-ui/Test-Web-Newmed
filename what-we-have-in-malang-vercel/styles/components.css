@@ -365,6 +365,20 @@
   background: var(--color-olive);
 }
 
+.map-compass {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  box-shadow: var(--shadow-sm);
+  flex-shrink: 0;
+}
+
+.map-compass svg {
+  display: block;
+}
+
 .map-hud-controls {
   position: absolute;
   right: 12px;
@@ -419,6 +433,66 @@
   color: rgba(48, 47, 43, 0.56);
   text-shadow: 0 1px 0 rgba(247, 243, 233, 0.85);
   white-space: nowrap;
+}
+
+.area-label,
+.road-label,
+.outer-dir-label {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  pointer-events: none;
+}
+
+.area-label span {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: rgba(48, 47, 43, 0.68);
+  text-shadow: 0 0 3px rgba(247, 243, 233, 0.96), 0 1px 0 rgba(247, 243, 233, 0.96);
+  white-space: nowrap;
+}
+
+.road-label span {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(247, 243, 233, 0.86);
+  border: 1px solid rgba(48, 47, 43, 0.22);
+  font-size: 0.54rem;
+  font-weight: 700;
+  color: #302F2B;
+  white-space: nowrap;
+}
+
+.road-label.is-toll span {
+  background: rgba(185, 154, 98, 0.26);
+  border-color: rgba(168, 95, 69, 0.45);
+  color: #302F2B;
+}
+
+.road-label.is-river span {
+  background: rgba(155, 165, 155, 0.26);
+  border-color: rgba(104, 118, 90, 0.4);
+  font-style: italic;
+  color: #3D4738;
+}
+
+.outer-dir-label span {
+  display: inline-block;
+  transform: translate(-50%, -50%);
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(48, 47, 43, 0.88);
+  border: 1px solid #B99A62;
+  color: #F7F3E9;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(48, 47, 43, 0.24);
 }
 
 /* ==========================================================================
@@ -840,6 +914,29 @@
 .legend-desc {
   font-size: 0.72rem;
   color: var(--color-charcoal-muted);
+}
+
+.legend-subsection {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--color-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legend-subtitle {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-charcoal-muted);
+}
+
+.is-gold-tier .marker-circle,
+.legend-icon-badge.is-gold-tier {
+  box-shadow: 0 0 0 2.5px rgba(212, 175, 55, 0.45), 0 4px 10px rgba(48, 47, 43, 0.36);
 }
 
 /* Reserved Icon Slots (4-6 spare slots) */

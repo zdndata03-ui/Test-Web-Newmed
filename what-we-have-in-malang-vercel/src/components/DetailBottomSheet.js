@@ -1,5 +1,5 @@
 (function (app) {
-  const { getCategoryById } = app;
+  const { getCategoryById, getMarkerAppearance } = app;
 
 const FALLBACK_HERO = {
   tourism: './assets/images/tourism.svg',
@@ -61,6 +61,7 @@ function initDetailBottomSheet({ container, store }) {
     }
 
     const cat = getCategoryById(item.category);
+    const appearance = getMarkerAppearance ? getMarkerAppearance(item) : { subLabel: cat.name, isGold: false };
     const heroImg = item.image || FALLBACK_HERO[item.category] || './assets/images/tourism.svg';
     const description =
       item.description ||
@@ -120,6 +121,14 @@ function initDetailBottomSheet({ container, store }) {
               <span class="sheet-meta-label">Kategori</span>
               <span class="sheet-meta-val">${escapeHtml(cat.name)}</span>
             </div>
+            ${
+              appearance.subtype
+                ? `<div class="sheet-meta-item">
+                     <span class="sheet-meta-label">Jenis Wisata</span>
+                     <span class="sheet-meta-val">${escapeHtml(appearance.subtype.shortLabel)}</span>
+                   </div>`
+                : ''
+            }
             <div class="sheet-meta-item">
               <span class="sheet-meta-label">Koordinat</span>
               <span class="sheet-meta-val">${escapeHtml(coordsRaw || 'Pending')}</span>
@@ -220,6 +229,14 @@ function initDetailBottomSheet({ container, store }) {
               <span class="sheet-meta-label">Kategori</span>
               <span class="sheet-meta-val">${escapeHtml(cat.name)}</span>
             </div>
+            ${
+              item.priceTier && appearance.subLabel
+                ? `<div class="sheet-meta-item">
+                     <span class="sheet-meta-label">Kelas Harga</span>
+                     <span class="sheet-meta-val">${escapeHtml(appearance.subLabel)}</span>
+                   </div>`
+                : ''
+            }
             <div class="sheet-meta-item">
               <span class="sheet-meta-label">Koordinat</span>
               <span class="sheet-meta-val">${escapeHtml(coordsRaw || 'Pending')}</span>
@@ -306,6 +323,14 @@ function initDetailBottomSheet({ container, store }) {
               <span class="sheet-meta-label">Kategori</span>
               <span class="sheet-meta-val">${escapeHtml(cat.name)}</span>
             </div>
+            ${
+              appearance.subtype
+                ? `<div class="sheet-meta-item">
+                     <span class="sheet-meta-label">Jenis Wisata</span>
+                     <span class="sheet-meta-val">${escapeHtml(appearance.subtype.shortLabel)}</span>
+                   </div>`
+                : ''
+            }
             <div class="sheet-meta-item">
               <span class="sheet-meta-label">Koordinat</span>
               <span class="sheet-meta-val">${escapeHtml(coordsRaw || 'Pending')}</span>

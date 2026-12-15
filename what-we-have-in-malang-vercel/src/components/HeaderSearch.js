@@ -1,5 +1,5 @@
 (function (app) {
-  const { getCategoryById } = app;
+  const { getCategoryById, getMarkerAppearance } = app;
 
 function escapeHtml(text) {
   return String(text || '')
@@ -78,14 +78,23 @@ function initHeaderSearch({ container, store }) {
       .slice(0, 8)
       .map((item) => {
         const cat = getCategoryById(item.category);
+        const appInfo = getMarkerAppearance ? getMarkerAppearance(item) : {
+          iconSvg: cat.iconSvg,
+          accentColor: cat.accentColor,
+          subLabel: cat.filterLabel,
+          isGold: false
+        };
+        const iconStyle = appInfo.isGold
+          ? `color:${appInfo.accentColor};background:${appInfo.bgColor};border-radius:50%;padding:3px;border:1.5px solid ${appInfo.borderColor};`
+          : `color:${appInfo.accentColor}`;
         return `
           <li role="option">
             <button type="button" class="search-result-btn" data-result-id="${escapeHtml(item.id)}">
               <span class="search-result-main">
-                <span class="search-result-icon" style="color:${cat.accentColor}">${cat.iconSvg}</span>
+                <span class="search-result-icon" style="${iconStyle}">${appInfo.iconSvg}</span>
                 <span class="search-result-name">${escapeHtml(item.name)}</span>
               </span>
-              <span class="search-result-cat">${escapeHtml(cat.filterLabel)}</span>
+              <span class="search-result-cat">${escapeHtml(appInfo.subLabel || cat.filterLabel)}</span>
             </button>
           </li>
         `;

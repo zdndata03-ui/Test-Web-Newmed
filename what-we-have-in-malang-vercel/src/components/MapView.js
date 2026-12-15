@@ -23,6 +23,19 @@ function initMapView({ container, store }) {
         <span class="map-status-dot" aria-hidden="true"></span>
         <span id="map-visible-count">Loading Kota Malang…</span>
       </div>
+      <div class="map-compass" aria-label="Compass pointing North" title="Utara (North)">
+        <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true">
+          <circle cx="24" cy="24" r="21" fill="rgba(247,243,233,0.94)" stroke="#302F2B" stroke-width="1.8"/>
+          <circle cx="24" cy="24" r="17.5" fill="none" stroke="#B99A62" stroke-width="1" stroke-dasharray="2 2"/>
+          <polygon points="24,6 28,24 24,21 20,24" fill="#A85F45"/>
+          <polygon points="24,42 28,24 24,27 20,24" fill="#302F2B" opacity="0.55"/>
+          <circle cx="24" cy="24" r="2.2" fill="#F7F3E9" stroke="#302F2B" stroke-width="1.4"/>
+          <text x="24" y="13.5" text-anchor="middle" font-size="7" font-weight="800" fill="#F7F3E9" paint-order="stroke" stroke="#A85F45" stroke-width="1.8">U</text>
+          <text x="40" y="26.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#302F2B" opacity="0.7">T</text>
+          <text x="24" y="40.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#302F2B" opacity="0.7">S</text>
+          <text x="8" y="26.5" text-anchor="middle" font-size="6.5" font-weight="700" fill="#302F2B" opacity="0.7">B</text>
+        </svg>
+      </div>
     </div>
     <div class="map-hud-controls" role="group" aria-label="Map zoom and recenter controls">
       <button type="button" class="map-ctrl-btn" data-map-action="zoom-in" aria-label="Zoom in">+</button>
@@ -159,9 +172,14 @@ function initMapView({ container, store }) {
     }
   });
 
-  // Subtle heritage district labels
+  // Subtle heritage district, area, road, and out-of-city direction labels
+  const mapLabelPane = map.createPane('mapLabelPane');
+  mapLabelPane.style.zIndex = '340';
+  mapLabelPane.style.pointerEvents = 'none';
+
   KECAMATAN_LABELS.forEach((kec) => {
     L.marker(kec.coords, {
+      pane: 'mapLabelPane',
       interactive: false,
       keyboard: false,
       icon: L.divIcon({
@@ -171,6 +189,48 @@ function initMapView({ container, store }) {
       })
     }).addTo(map);
   });
+
+  if (app.MALANG_BASE_VECTORS) {
+    const vec = app.MALANG_BASE_VECTORS;
+    (vec.areaLabels || []).forEach((area) => {
+      L.marker(area.coords, {
+        pane: 'mapLabelPane',
+        interactive: false,
+        keyboard: false,
+        icon: L.divIcon({
+          className: 'area-label',
+          html: `<span>${area.name}</span>`,
+          iconSize: [0, 0]
+        })
+      }).addTo(map);
+    });
+
+    (vec.roadLabels || []).forEach((road) => {
+      L.marker(road.coords, {
+        pane: 'mapLabelPane',
+        interactive: false,
+        keyboard: false,
+        icon: L.divIcon({
+          className: `road-label is-${road.kind || 'arterial'}`,
+          html: `<span>${road.name}</span>`,
+          iconSize: [0, 0]
+        })
+      }).addTo(map);
+    });
+
+    (vec.outOfCityDirections || []).forEach((dirItem) => {
+      L.marker(dirItem.coords, {
+        pane: 'mapLabelPane',
+        interactive: false,
+        keyboard: false,
+        icon: L.divIcon({
+          className: 'outer-dir-label',
+          html: `<span>${dirItem.label}</span>`,
+          iconSize: [0, 0]
+        })
+      }).addTo(map);
+    });
+  }
 
   // Render real Kota Malang administrative boundary polygon (works on file:// and HTTP)
   function renderMalangBoundary(geojson) {

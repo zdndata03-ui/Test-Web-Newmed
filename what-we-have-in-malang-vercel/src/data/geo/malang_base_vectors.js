@@ -158,6 +158,58 @@
           [-7.9756, 112.6410]
         ]
       }
+    ],
+    roadLabels: [
+      { name: 'Jl. Ahmad Yani', coords: [-7.937, 112.655], kind: 'arterial' },
+      { name: 'Jl. Letjen S. Parman', coords: [-7.951, 112.644], kind: 'arterial' },
+      { name: 'Jl. Letjen Sutoyo', coords: [-7.960, 112.637], kind: 'arterial' },
+      { name: 'Jl. Basuki Rahmat', coords: [-7.979, 112.631], kind: 'arterial' },
+      { name: 'Jl. Kol. Sugiono', coords: [-8.006, 112.632], kind: 'arterial' },
+      { name: 'Jl. Soekarno-Hatta', coords: [-7.946, 112.620], kind: 'arterial' },
+      { name: 'Jl. MT Haryono', coords: [-7.943, 112.611], kind: 'arterial' },
+      { name: 'Jl. Raya Tlogomas', coords: [-7.931, 112.600], kind: 'arterial' },
+      { name: 'Jl. Besar Ijen', coords: [-7.971, 112.623], kind: 'arterial' },
+      { name: 'Jl. Kawi', coords: [-7.977, 112.621], kind: 'arterial' },
+      { name: 'Jl. Veteran', coords: [-7.959, 112.619], kind: 'arterial' },
+      { name: 'Jl. S. Supriadi', coords: [-8.004, 112.618], kind: 'arterial' },
+      { name: 'Jl. Danau Toba', coords: [-7.978, 112.662], kind: 'arterial' },
+      { name: 'Jl. Ki Ageng Gribig', coords: [-7.989, 112.657], kind: 'arterial' },
+      { name: 'Jl. Hamid Rusdi', coords: [-8.017, 112.638], kind: 'arterial' },
+      { name: 'Jl. Panji Suroso', coords: [-7.939, 112.650], kind: 'secondary' },
+      { name: 'Tol Pandaan–Malang', coords: [-7.962, 112.680], kind: 'toll' },
+      { name: 'Sungai Brantas', coords: [-7.986, 112.638], kind: 'river' }
+    ],
+    areaLabels: [
+      { name: 'Tlogomas', coords: [-7.929, 112.604] },
+      { name: 'Dinoyo', coords: [-7.940, 112.606] },
+      { name: 'Mojolangu', coords: [-7.935, 112.627] },
+      { name: 'Sumbersari', coords: [-7.958, 112.612] },
+      { name: 'Ketawanggede', coords: [-7.951, 112.615] },
+      { name: 'Polowijen', coords: [-7.926, 112.642] },
+      { name: 'Arjosari', coords: [-7.928, 112.660] },
+      { name: 'Purwantoro', coords: [-7.953, 112.645] },
+      { name: 'Pandanwangi / Araya', coords: [-7.940, 112.664] },
+      { name: 'Oro-oro Dowo', coords: [-7.967, 112.628] },
+      { name: 'Rampal Celaket', coords: [-7.966, 112.637] },
+      { name: 'Gading Kasri', coords: [-7.973, 112.615] },
+      { name: 'Bareng', coords: [-7.981, 112.618] },
+      { name: 'Kayutangan', coords: [-7.982, 112.630] },
+      { name: 'Kiduldalem', coords: [-7.983, 112.637] },
+      { name: 'Bunulrejo', coords: [-7.968, 112.646] },
+      { name: 'Sawojajar', coords: [-7.973, 112.660] },
+      { name: 'Madyopuro', coords: [-7.979, 112.673] },
+      { name: 'Kotalama', coords: [-7.994, 112.636] },
+      { name: 'Bandulan', coords: [-7.988, 112.606] },
+      { name: 'Gadang', coords: [-8.021, 112.633] }
+    ],
+    outOfCityDirections: [
+      { label: '↑ Surabaya / Singosari', coords: [-7.912, 112.656], dir: 'n' },
+      { label: '↗ Tol Pandaan–Malang', coords: [-7.917, 112.674], dir: 'ne' },
+      { label: '↖ Kota Batu / Pujon', coords: [-7.925, 112.592], dir: 'nw' },
+      { label: '← Dau / Wagir', coords: [-7.968, 112.588], dir: 'w' },
+      { label: '→ Tumpang / Bromo / Bandara', coords: [-7.963, 112.687], dir: 'e' },
+      { label: '↓ Kepanjen / Blitar', coords: [-8.040, 112.633], dir: 's' },
+      { label: '↘ Dampit / Pantai Selatan', coords: [-8.024, 112.672], dir: 'se' }
     ]
   };
 })((window.MalangApp = window.MalangApp || {}));

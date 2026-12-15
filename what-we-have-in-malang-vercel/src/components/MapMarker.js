@@ -1,5 +1,5 @@
 (function (app) {
-  const { getCategoryById } = app;
+  const { getCategoryById, getMarkerAppearance } = app;
 
 const FALLBACK_IMAGE_BY_CAT = {
   user_location: './assets/images/tourism.svg',
@@ -26,16 +26,32 @@ function escapeHtml(text) {
  */
 function buildMarkerHtml(item, isSelected) {
   const category = getCategoryById(item.category);
+  const appearance = getMarkerAppearance ? getMarkerAppearance(item) : {
+    iconSvg: category.iconSvg,
+    accentColor: category.accentColor,
+    bgColor: '#F7F3E9',
+    borderColor: category.accentColor,
+    subLabel: category.name,
+    isGold: false
+  };
   const safeName = escapeHtml(item.name);
   const imgSrc = item.image || FALLBACK_IMAGE_BY_CAT[item.category] || './assets/images/tourism.svg';
+  const extraAttrs = [
+    item.tourismType ? `data-tourism-type="${escapeHtml(item.tourismType)}"` : '',
+    item.priceTier ? `data-price-tier="${escapeHtml(item.priceTier)}"` : ''
+  ]
+    .filter(Boolean)
+    .join(' ');
+  const pinClass = `marker-pin${isSelected ? ' is-selected' : ''}${appearance.isGold ? ' is-gold-tier' : ''}`;
 
   if (isSelected) {
     return `
       <button
         type="button"
-        class="marker-pin is-selected"
+        class="${pinClass}"
         data-marker-id="${escapeHtml(item.id)}"
         data-category="${escapeHtml(item.category)}"
+        ${extraAttrs}
         aria-label="${safeName} selected. Tap again for full details."
         aria-pressed="true"
       >
@@ -56,17 +72,21 @@ function buildMarkerHtml(item, isSelected) {
     `;
   }
 
+  const circleStyle = `background:${appearance.bgColor};border-color:${appearance.borderColor};`;
+  const iconStyle = `color:${appearance.accentColor};`;
+
   return `
     <button
       type="button"
-      class="marker-pin"
+      class="${pinClass}"
       data-marker-id="${escapeHtml(item.id)}"
       data-category="${escapeHtml(item.category)}"
-      aria-label="${safeName} (${escapeHtml(category.name)}). Tap to preview."
+      ${extraAttrs}
+      aria-label="${safeName} (${escapeHtml(appearance.subLabel || category.name)}). Tap to preview."
       aria-pressed="false"
     >
-      <div class="marker-circle">
-        <span class="marker-icon-svg">${category.iconSvg}</span>
+      <div class="marker-circle" style="${circleStyle}">
+        <span class="marker-icon-svg" style="${iconStyle}">${appearance.iconSvg}</span>
       </div>
       <span class="marker-stem" aria-hidden="true"></span>
     </button>
